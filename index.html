@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sooho Moon</title>
+  <meta name="description" content="Sooho Moon - M.S. Student in Computer Science and Engineering at Chung-Ang University (CAU), MINDS Lab." />
+
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Reset
+       ========================================================================== */
+    :root {
+      --bg-color: #ffffff;
+      --text-body: #333333;
+      --text-heading: #333333;
+      --text-muted: #666666;
+      --link-color: #3b76a8;
+      --link-hover: #24527a;
+      --venue-color: #a62639;
+      --border-color: #e6e6e6;
+      --avatar-border: #e5e7eb;
+      --avatar-bg: #f3f4f6;
+      --max-width: 1080px;
+      --sidebar-width: 250px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       Links & Typography
+       ========================================================================== */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    h1, h2, h3 {
+      color: var(--text-heading);
+      margin-top: 0;
+      line-height: 1.3;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    strong {
+      color: var(--text-heading);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       Top Header Bar
+       ========================================================================== */
+    .site-header {
+      width: 100%;
+      background-color: var(--bg-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .site-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      letter-spacing: -0.01em;
+    }
+
+    .site-title:hover {
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       Main Two-Column Layout
+       ========================================================================== */
+    .page-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 3.5rem;
+    }
+
+    /* ==========================================================================
+       Left Sticky Sidebar
+       ========================================================================== */
+    .sidebar {
+      flex: 0 0 var(--sidebar-width);
+      width: var(--sidebar-width);
+      position: sticky;
+      top: 2rem;
+    }
+
+    /* Profile Avatar Frame (Tall rounded pill / oval minimal border) */
+    .avatar-wrapper {
+      width: 165px;
+      height: 205px;
+      margin-bottom: 1.15rem;
+      padding: 4px;
+      border: 1px solid var(--avatar-border);
+      border-radius: 85px;
+      background-color: var(--bg-color);
+      overflow: hidden;
+    }
+
+    .avatar-placeholder,
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 81px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--avatar-bg);
+      object-fit: cover;
+    }
+
+    .avatar-placeholder svg {
+      width: 72px;
+      height: 72px;
+      color: #b4bcc4;
+    }
+
+    .author-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin: 0 0 0.25rem;
+    }
+
+    .author-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 1.25rem;
+      line-height: 1.45;
+    }
+
+    /* Vertical Profile Links */
+    .author-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .author-links li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-body);
+    }
+
+    .author-links a {
+      color: var(--text-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .author-links a:hover {
+      color: var(--text-heading);
+      text-decoration: underline;
+    }
+
+    .author-links svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--text-heading);
+    }
+
+    /* ==========================================================================
+       Professional Services List
+       ========================================================================== */
+    .service-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .service-list > li {
+      margin-bottom: 0.6rem;
+    }
+
+    .service-list > li:last-child {
+      margin-bottom: 0;
+    }
+
+    .service-sublist {
+      margin-top: 0.25rem;
+      padding-left: 1.25rem;
+      list-style-type: circle;
+    }
+
+    /* ==========================================================================
+       Responsive Design (Mobile < 800px)
+       ========================================================================== */
+    @media (max-width: 800px) {
+      .page-container {
+        flex-direction: column;
+        gap: 2.25rem;
+        padding-top: 1.75rem;
+      }
+
+      .sidebar {
+        position: static;
+        width: 100%;
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .avatar-wrapper {
+        width: 140px;
+        height: 175px;
+        border-radius: 72px;
+      }
+
+      .avatar-placeholder,
+      .avatar-img {
+        border-radius: 68px;
+      }
+
+      .author-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.15rem;
+      }
+
+      .author-links li {
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="site-title">Sooho Moon</a>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Container -->
+  <div class="page-container">
+
+    <!-- Left Sticky Sidebar -->
+    <aside class="sidebar" aria-label="Author Profile">
+      <!-- Profile Photo: Replace the <div class="avatar-placeholder"> block below with:
+           <img src="images/profile.jpg" alt="Sooho Moon" class="avatar-img"> -->
+      <div class="avatar-wrapper">
+        <div class="images/profile.png" role="img" aria-label="Profile photo placeholder">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="author-name">Sooho Moon (문수호)</h1>
+      <p class="author-subtitle">M.S. Student @ CAU</p>
+
+      <ul class="author-links">
+        <!-- Location -->
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          <span>Seoul, Korea</span>
+        </li>
+
+        <!-- Email -->
+        <li>
+          <a href="mailto:moonwalk725@cau.ac.kr" title="moonwalk725@cau.ac.kr">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            <span>Email</span>
+          </a>
+        </li>
+
+        <!-- GitHub -->
+        <li>
+          <a href="https://github.com/potato2734" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </li>
+
+        <!-- Google Scholar -->
+        <li>
+          <a href="https://scholar.google.com/citations?user=Pw2m9iYAAAAJ&hl=ko" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L4.5 12.4V16c0 2.21 3.36 4 7.5 4s7.5-1.79 7.5-4v-3.6L12 16.5z"/>
+            </svg>
+            <span>Google Scholar</span>
+          </a>
+        </li>
+
+        <!-- LinkedIn -->
+        <li>
+          <a href="https://www.linkedin.com/in/sooho-moon-99ab24392/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-9.5 6.5H6.8V18h2.7V9.5zm-1.35-4.3a1.57 1.57 0 1 0 0 3.14 1.57 1.57 0 0 0 0-3.14zM18.2 13.2c0-2.55-1.36-3.74-3.18-3.74-1.46 0-2.12.8-2.49 1.37V9.5H9.85c.04.77 0 8.5 0 8.5h2.68v-4.75c0-.25.02-.51.09-.69.2-.51.66-1.04 1.44-1.04 1.01 0 1.42.78 1.42 1.93V18h2.72v-4.8z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+
+        <!-- C.V. -->
+        <li>
+          <a href="./cv.pdf" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L19.5 9H15zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16zm0-6h4v1.5H8V10z"/>
+            </svg>
+            <span>C.V.</span>
+          </a>
+        </li>
+
+        <!-- MINDS Lab @ CAU -->
+        <li>
+          <a href="https://sites.google.com/view/cau-minds-lab/home?authuser=0" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.9 12a5 5 0 0 1 5-5h4v2h-4a3 3 0 0 0 0 6h4v2h-4a5 5 0 0 1-5-5zm6.1 1h4v-2h-4v2zm5.1-6h-4v2h4a3 3 0 0 1 0 6h-4v2h4a5 5 0 0 0 0-10z"/>
+            </svg>
+            <span>MINDS Lab @ CAU</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Right Main Content Column -->
+    <main class="main-content">
+
+      <!-- About Me -->
+      <section class="content-section" id="about">
+        <h2 class="section-heading">About Me</h2>
+        <p>
+          I am a graduate student (B.S.-M.S. Integrated Program) in the
+          <a href="https://cse.cau.ac.kr/" target="_blank" rel="noopener noreferrer">Department of Computer Science and Engineering at Chung-Ang University (CAU)</a>,
+          working as a graduate researcher at the
+          <a href="https://sites.google.com/view/cau-minds-lab/home?authuser=0" target="_blank" rel="noopener noreferrer">Machine Intelligence &amp; Data Science (MINDS) Lab</a>.
+          My research interests focus on knowledge graph completion, knowledge graph reasoning, negative sampling,
+          graph contrastive learning, GraphRAG, and rank-based evaluation metrics.
+        </p>
+      </section>
+
+      <!-- Education -->
+      <section class="content-section" id="education">
+        <h2 class="section-heading">Education</h2>
+        <ul class="edu-list">
+          <li>
+            <strong>Chung-Ang University (CAU)</strong>, Seoul, Korea<span class="edu-dot">&middot;</span><span class="edu-meta">2026.03 &ndash; 2028.02 (Expected)</span>
+            <ul class="edu-sublist">
+              <li>B.S.-M.S. Integrated Program, Department of Computer Science and Engineering</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Chung-Ang University (CAU)</strong>, Seoul, Korea<span class="edu-dot">&middot;</span><span class="edu-meta">2023.03 &ndash; 2026.02</span>
+            <ul class="edu-sublist">
+              <li>B.S., School of Computer Science and Engineering</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Publications -->
+      <section class="content-section" id="publications">
+        <h2 class="section-heading">
+          Publications
+          <span class="section-note">(* indicates equal contributions)</span>
+        </h2>
+
+        <h3 class="subsection-heading">Preprints</h3>
+        <ul class="pub-list">
+          <li class="pub-item">
+            <span class="pub-title">How Many and How Much? Contrastive Learning with Negative Samples for Knowledge Graph Embedding</span>
+            <span class="pub-authors"><u>Sooho Moon</u> and Yunyong Ko</span>
+            <span class="pub-venue">arXiv: 2610.37389</span>
+            <span class="pub-links">
+              <a href="https://arxiv.org/pdf/2610.37389" target="_blank" rel="noopener noreferrer">Paper</a>
+            </span>
+          </li>
+          <li class="pub-item">
+            <span class="pub-title">Generalized Rank-based Evaluation for Knowledge Graph Completion:  Perspectives, Framework, and Analyses</span>
+            <span class="pub-authors"><u>Sooho Moon</u>, Jian Kang, and Yunyong Ko</span>
+            <span class="pub-venue">arXiv: 2606.08921</span>
+            <span class="pub-links">
+              <a href="https://arxiv.org/pdf/2606.08921" target="_blank" rel="noopener noreferrer">Paper</a>
+            </span>
+          </li>
+        </ul>
+
+        <h3 class="subsection-heading">2026 and Forthcoming</h3>
+        <ul class="pub-list">
+          <li class="pub-item">
+            <span class="pub-title">PROBE-Web: An Interactive System for Probing Evaluation Landscapes of Knowledge Graph Completion Models</span>
+            <span class="pub-authors"><u>Sooho Moon</u> and Yunyong Ko</span>
+            <span class="pub-venue">arXiv: 2606.08926</span>
+            <span class="pub-links">
+              <a href="https://arxiv.org/pdf/2606.08926" target="_blank" rel="noopener noreferrer">Paper</a>
+            </span>
+          </li>
+          <li class="pub-item">
+            <span class="pub-title">How Sharp and Bias-Robust is a Model? Dual Evaluation Perspectives on Knowledge Graph Completion</span>
+            <span class="pub-authors"><u>Sooho Moon</u> and Yunyong Ko</span>
+            <span class="pub-venue">arXiv: 2512.06296</span>
+            <span class="pub-links">
+              <a href="https://arxiv.org/pdf/2512.06296" target="_blank" rel="noopener noreferrer">Paper</a>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Professional Services -->
+      <section class="content-section" id="services">
+        <h2 class="section-heading">Professional Services</h2>
+        <ul class="service-list">
+          <li>
+            <strong>Program Committee Member (Conference Reviewer)</strong>
+            <ul class="service-sublist">
+              <li>The Web Conference (WWW)</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
