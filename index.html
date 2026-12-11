@@ -13,12 +13,14 @@
     :root {
       --bg-color: #ffffff;
       --text-body: #333333;
-      --text-heading: #333333;
+      --text-heading: #1f2937;
       --text-muted: #666666;
-      --link-color: #3b76a8;
-      --link-hover: #24527a;
-      --venue-color: #a62639;
+      --link-color: #0055B8;
+      --link-hover: #003d85;
+      --venue-blue: #0055B8;
+      --arxiv-red: #E40038;
       --border-color: #e6e6e6;
+      --midrule-color: #d8dee6;
       --avatar-border: #e5e7eb;
       --avatar-bg: #f3f4f6;
       --max-width: 1080px;
@@ -208,6 +210,143 @@
     }
 
     /* ==========================================================================
+       Main Content & Section Headings (with Midrule)
+       ========================================================================== */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .content-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .content-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-heading {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      border-bottom: 1.5px solid var(--midrule-color);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 0.35rem;
+    }
+
+    .subsection-heading {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-top: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ==========================================================================
+       Education List
+       ========================================================================== */
+    .edu-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .edu-list > li {
+      margin-bottom: 0.85rem;
+    }
+
+    .edu-list > li:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-dot {
+      margin: 0 0.45rem;
+      color: var(--text-muted);
+    }
+
+    .edu-meta {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .edu-sublist {
+      margin-top: 0.2rem;
+      padding-left: 1.25rem;
+      list-style-type: circle;
+      color: var(--text-body);
+    }
+
+    /* ==========================================================================
+       Publications List
+       ========================================================================== */
+    .pub-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .pub-item {
+      margin-bottom: 1.15rem;
+    }
+
+    .pub-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pub-title {
+      display: block;
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.45;
+    }
+
+    .pub-authors {
+      display: block;
+      font-size: 0.93rem;
+      color: var(--text-body);
+      margin-top: 0.12rem;
+    }
+
+    .pub-authors u {
+      font-weight: 600;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .pub-venue {
+      display: block;
+      font-size: 0.9rem;
+      margin-top: 0.15rem;
+    }
+
+    .venue-blue {
+      color: var(--venue-blue);
+      font-weight: 700;
+    }
+
+    .venue-sep {
+      margin: 0 0.45rem;
+      color: var(--text-muted);
+    }
+
+    .arxiv-red {
+      color: var(--arxiv-red);
+      font-weight: 700;
+    }
+
+    .pub-links {
+      display: block;
+      font-size: 0.88rem;
+      margin-top: 0.2rem;
+    }
+
+    /* ==========================================================================
        Professional Services List
        ========================================================================== */
     .service-list {
@@ -216,7 +355,7 @@
     }
 
     .service-list > li {
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
     }
 
     .service-list > li:last-child {
@@ -227,6 +366,10 @@
       margin-top: 0.25rem;
       padding-left: 1.25rem;
       list-style-type: circle;
+    }
+
+    .service-sublist li {
+      margin-bottom: 0.2rem;
     }
 
     /* ==========================================================================
@@ -289,10 +432,14 @@
 
     <!-- Left Sticky Sidebar -->
     <aside class="sidebar" aria-label="Author Profile">
-      <!-- Profile Photo: Replace the <div class="avatar-placeholder"> block below with:
-           <img src="images/profile.jpg" alt="Sooho Moon" class="avatar-img"> -->
       <div class="avatar-wrapper">
-        <div class="images/profile.png" role="img" aria-label="Profile photo placeholder">
+        <img
+          src="images/profile.jpg"
+          alt="Sooho Moon"
+          class="avatar-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="avatar-placeholder" style="display: none;" role="img" aria-label="Profile photo placeholder">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
           </svg>
@@ -420,15 +567,15 @@
           <li class="pub-item">
             <span class="pub-title">How Many and How Much? Contrastive Learning with Negative Samples for Knowledge Graph Embedding</span>
             <span class="pub-authors"><u>Sooho Moon</u> and Yunyong Ko</span>
-            <span class="pub-venue">arXiv: 2610.37389</span>
+            <span class="pub-venue"><span class="arxiv-red">arXiv: 2610.37389</span></span>
             <span class="pub-links">
               <a href="https://arxiv.org/pdf/2610.37389" target="_blank" rel="noopener noreferrer">Paper</a>
             </span>
           </li>
           <li class="pub-item">
-            <span class="pub-title">Generalized Rank-based Evaluation for Knowledge Graph Completion:  Perspectives, Framework, and Analyses</span>
+            <span class="pub-title">Generalized Rank-based Evaluation for Knowledge Graph Completion: Perspectives, Framework, and Analyses</span>
             <span class="pub-authors"><u>Sooho Moon</u>, Jian Kang, and Yunyong Ko</span>
-            <span class="pub-venue">arXiv: 2606.08921</span>
+            <span class="pub-venue"><span class="arxiv-red">arXiv: 2606.08921</span></span>
             <span class="pub-links">
               <a href="https://arxiv.org/pdf/2606.08921" target="_blank" rel="noopener noreferrer">Paper</a>
             </span>
@@ -440,7 +587,9 @@
           <li class="pub-item">
             <span class="pub-title">PROBE-Web: An Interactive System for Probing Evaluation Landscapes of Knowledge Graph Completion Models</span>
             <span class="pub-authors"><u>Sooho Moon</u> and Yunyong Ko</span>
-            <span class="pub-venue">arXiv: 2606.08926</span>
+            <span class="pub-venue">
+              <span class="venue-blue">ACM International Conference on Information and Knowledge Management (CIKM 2026)</span><span class="venue-sep">&middot;</span><span class="arxiv-red">arXiv: 2606.08926</span>
+            </span>
             <span class="pub-links">
               <a href="https://arxiv.org/pdf/2606.08926" target="_blank" rel="noopener noreferrer">Paper</a>
             </span>
@@ -448,7 +597,9 @@
           <li class="pub-item">
             <span class="pub-title">How Sharp and Bias-Robust is a Model? Dual Evaluation Perspectives on Knowledge Graph Completion</span>
             <span class="pub-authors"><u>Sooho Moon</u> and Yunyong Ko</span>
-            <span class="pub-venue">arXiv: 2512.06296</span>
+            <span class="pub-venue">
+              <span class="venue-blue">ACM International Conference on Web Search and Data Mining (WSDM 2026)</span><span class="venue-sep">&middot;</span><span class="arxiv-red">arXiv: 2512.06296</span>
+            </span>
             <span class="pub-links">
               <a href="https://arxiv.org/pdf/2512.06296" target="_blank" rel="noopener noreferrer">Paper</a>
             </span>
@@ -463,7 +614,13 @@
           <li>
             <strong>Program Committee Member (Conference Reviewer)</strong>
             <ul class="service-sublist">
-              <li>The Web Conference (WWW)</li>
+              <li>The Web Conference (<strong class="venue-blue">WWW</strong>) &bull; 2027</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Journal Reviewer</strong>
+            <ul class="service-sublist">
+              <li>ACM Transactions on Knowledge Discovery from Data (<strong class="venue-blue">TKDD</strong>) &bull; 2025, 2026</li>
             </ul>
           </li>
         </ul>
